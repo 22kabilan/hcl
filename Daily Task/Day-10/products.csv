@@ -1,0 +1,10 @@
+id,name,category,price,stock
+1,Laptop,Electronics,55000.00,12
+2,Mouse,Electronics,599.50,150
+3,Notebook,Stationery,45.00,500
+4,Pen Pack,Stationery,120.00,300
+5,Headphones,Electronics,2499.00,60
+this,line,is,broken
+6,Backpack,Accessories,1899.99,40
+7,Desk Lamp,Furniture,adc,25
+8,Water Bottle,Accessories,349.00,200
