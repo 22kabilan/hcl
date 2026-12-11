@@ -1,0 +1,90 @@
+ASSIGNMENT 5 - SQL QUERY EXECUTION OUTPUTS
+
+--- 1 & 2. TABLE CREATION & RECORD INSERTION ---
+Tables created: Student (10 rows), Course (5 rows), Enrollment (12 rows).
+
+--- 3A. SELECT with WHERE (Computer Science, 4 credits) ---
+course_code                    course_name  credits
+      CS101    Database Management Systems        4
+      CS202 Data Structures and Algorithms        4
+
+
+--- 3B. SELECT with IN (Enrollment year 2023 or 2025) ---
+ student_id first_name last_name  enrollment_year
+          1      Aarav    Sharma             2023
+          2      Priya     Patel             2023
+          6      Meera      Iyer             2023
+          7    Karthik     Reddy             2025
+         10      Divya     Menon             2025
+
+
+--- 3C. SELECT with BETWEEN (GPA between 3.50 and 4.00) ---
+first_name last_name  gpa
+     Priya     Patel 3.92
+     Divya     Menon 3.88
+     Aarav    Sharma 3.85
+     Meera      Iyer 3.75
+    Ananya      Nair 3.65
+     Sneha     Gupta 3.55
+
+
+--- 3D. SELECT with LIKE (Last name starts with 'S' or email contains 'patel') ---
+ student_id first_name last_name                email
+          1      Aarav    Sharma aarav.sharma@uni.edu
+          2      Priya     Patel  priya.patel@uni.edu
+          5     Vikram     Singh vikram.singh@uni.edu
+
+
+--- 4A. INNER JOIN (Active Student-Course Enrollments) ---
+ student_id  student_name course_code                    course_name  numeric_grade
+          1  Aarav Sharma       CS101    Database Management Systems           91.5
+          1  Aarav Sharma       CS202 Data Structures and Algorithms           88.0
+          2   Priya Patel       CS101    Database Management Systems           95.0
+          2   Priya Patel       MA105                 Linear Algebra           92.5
+          3   Rohan Verma       CS101    Database Management Systems           74.0
+          4   Ananya Nair       CS202 Data Structures and Algorithms           84.5
+          4   Ananya Nair       EC110                 Microeconomics           89.0
+          5  Vikram Singh       MA105                 Linear Algebra           68.0
+          6    Meera Iyer       CS101    Database Management Systems           87.5
+          7 Karthik Reddy       EC110                 Microeconomics           81.0
+          8   Sneha Gupta       CS202 Data Structures and Algorithms           86.0
+          9  Aditya Joshi       EC110                 Microeconomics           72.5
+
+
+--- 4B. LEFT JOIN (All Students including unenrolled Divya Menon) ---
+ student_id  student_name course_code                    course_name  numeric_grade
+          1  Aarav Sharma       CS101    Database Management Systems           91.5
+          1  Aarav Sharma       CS202 Data Structures and Algorithms           88.0
+          2   Priya Patel       CS101    Database Management Systems           95.0
+          2   Priya Patel       MA105                 Linear Algebra           92.5
+          3   Rohan Verma       CS101    Database Management Systems           74.0
+          4   Ananya Nair       CS202 Data Structures and Algorithms           84.5
+          4   Ananya Nair       EC110                 Microeconomics           89.0
+          5  Vikram Singh       MA105                 Linear Algebra           68.0
+          6    Meera Iyer       CS101    Database Management Systems           87.5
+          7 Karthik Reddy       EC110                 Microeconomics           81.0
+          8   Sneha Gupta       CS202 Data Structures and Algorithms           86.0
+          9  Aditya Joshi       EC110                 Microeconomics           72.5
+         10   Divya Menon        None                           None            NaN
+
+
+--- 5. Course-Wise Report (GROUP BY, HAVING, COUNT, AVG) ---
+course_code                    course_name       department  total_students  average_grade
+      CS101    Database Management Systems Computer Science               4          87.00
+      CS202 Data Structures and Algorithms Computer Science               3          86.17
+      EC110                 Microeconomics        Economics               3          80.83
+      MA105                 Linear Algebra      Mathematics               2          80.25
+
+
+--- 6A. TRANSACTION WITH ROLLBACK ---
+Before ROLLBACK (uncommitted row visible in session):
+ enrollment_id  student_id  course_id enrollment_date  numeric_grade
+          1013          10        105      2026-02-01             90
+
+After ROLLBACK (rows found for enrollment_id = 1013): 0 rows (Undone successfully)
+
+--- 6B. TRANSACTION WITH COMMIT ---
+After COMMIT (permanently saved):
+first_name  gpa  course_id  numeric_grade
+     Divya 3.91        101             94
+
