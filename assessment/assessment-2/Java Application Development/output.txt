@@ -1,0 +1,63 @@
+1. All Student Details:
+ID: 101 | Name: Arjun | Dept: CSE | Sem: 5 | Marks: [88, 92, 85] | Total: 265 | Percentage: 88.33%
+ID: 102 | Name: Meera | Dept: IT | Sem: 5 | Marks: [78, 81, 79] | Total: 238 | Percentage: 79.33%
+ID: 103 | Name: Karthik | Dept: ECE | Sem: 3 | Marks: [65, 70, 68] | Total: 203 | Percentage: 67.67%
+ID: 104 | Name: Divya | Dept: CSE | Sem: 5 | Marks: [95, 91, 94] | Total: 280 | Percentage: 93.33%
+ID: 105 | Name: Vikram | Dept: MECH | Sem: 7 | Marks: [72, 69, 74] | Total: 215 | Percentage: 71.67%
+ID: 106 | Name: Ananya | Dept: IT | Sem: 3 | Marks: [89, 86, 90] | Total: 265 | Percentage: 88.33%
+ID: 107 | Name: Rohan | Dept: ECE | Sem: 5 | Marks: [82, 77, 80] | Total: 239 | Percentage: 79.67%
+ID: 108 | Name: Sneha | Dept: CSE | Sem: 7 | Marks: [60, 64, 62] | Total: 186 | Percentage: 62.00%
+ID: 109 | Name: Pranav | Dept: MECH | Sem: 3 | Marks: [84, 88, 81] | Total: 253 | Percentage: 84.33%
+ID: 110 | Name: Kavya | Dept: IT | Sem: 7 | Marks: [91, 93, 89] | Total: 273 | Percentage: 91.00%
+
+2. Students Who Scored More Than 75%:
+ID: 101 | Name: Arjun | Dept: CSE | Sem: 5 | Marks: [88, 92, 85] | Total: 265 | Percentage: 88.33%
+ID: 102 | Name: Meera | Dept: IT | Sem: 5 | Marks: [78, 81, 79] | Total: 238 | Percentage: 79.33%
+ID: 104 | Name: Divya | Dept: CSE | Sem: 5 | Marks: [95, 91, 94] | Total: 280 | Percentage: 93.33%
+ID: 106 | Name: Ananya | Dept: IT | Sem: 3 | Marks: [89, 86, 90] | Total: 265 | Percentage: 88.33%
+ID: 107 | Name: Rohan | Dept: ECE | Sem: 5 | Marks: [82, 77, 80] | Total: 239 | Percentage: 79.67%
+ID: 109 | Name: Pranav | Dept: MECH | Sem: 3 | Marks: [84, 88, 81] | Total: 253 | Percentage: 84.33%
+ID: 110 | Name: Kavya | Dept: IT | Sem: 7 | Marks: [91, 93, 89] | Total: 273 | Percentage: 91.00%
+
+3. Average Total Marks of All Students:
+Average Marks: 241.70
+
+4. Student With Highest Total Marks:
+Topper: ID: 104 | Name: Divya | Dept: CSE | Sem: 5 | Marks: [95, 91, 94] | Total: 280 | Percentage: 93.33%
+
+5. Students Grouped By Department:
+Department: CSE
+  - Arjun (265)
+  - Divya (280)
+  - Sneha (186)
+Department: IT
+  - Meera (238)
+  - Ananya (265)
+  - Kavya (273)
+Department: ECE
+  - Karthik (203)
+  - Rohan (239)
+Department: MECH
+  - Vikram (215)
+  - Pranav (253)
+
+6. Students Sorted By Total Marks (Highest to Lowest):
+ID: 104 | Name: Divya | Dept: CSE | Sem: 5 | Marks: [95, 91, 94] | Total: 280 | Percentage: 93.33%
+ID: 110 | Name: Kavya | Dept: IT | Sem: 7 | Marks: [91, 93, 89] | Total: 273 | Percentage: 91.00%
+ID: 101 | Name: Arjun | Dept: CSE | Sem: 5 | Marks: [88, 92, 85] | Total: 265 | Percentage: 88.33%
+ID: 106 | Name: Ananya | Dept: IT | Sem: 3 | Marks: [89, 86, 90] | Total: 265 | Percentage: 88.33%
+ID: 109 | Name: Pranav | Dept: MECH | Sem: 3 | Marks: [84, 88, 81] | Total: 253 | Percentage: 84.33%
+ID: 107 | Name: Rohan | Dept: ECE | Sem: 5 | Marks: [82, 77, 80] | Total: 239 | Percentage: 79.67%
+ID: 102 | Name: Meera | Dept: IT | Sem: 5 | Marks: [78, 81, 79] | Total: 238 | Percentage: 79.33%
+ID: 105 | Name: Vikram | Dept: MECH | Sem: 7 | Marks: [72, 69, 74] | Total: 215 | Percentage: 71.67%
+ID: 103 | Name: Karthik | Dept: ECE | Sem: 3 | Marks: [65, 70, 68] | Total: 203 | Percentage: 67.67%
+ID: 108 | Name: Sneha | Dept: CSE | Sem: 7 | Marks: [60, 64, 62] | Total: 186 | Percentage: 62.00%
+
+7. Search For an Unavailable Student Record (ID 999):
+Student record not found.
+
+8. Department-Wise Performance Report (Async):
+Dept: CSE | Total Students: 3 | Average Percentage: 81.22%
+Dept: IT | Total Students: 3 | Average Percentage: 86.22%
+Dept: ECE | Total Students: 2 | Average Percentage: 73.67%
+Dept: MECH | Total Students: 2 | Average Percentage: 78.00%
