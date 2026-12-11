@@ -82,30 +82,30 @@ public class Main {
         );
 
         System.out.println("1. All Student Details:");
-        students.forEach(System.out::println);
+        students.forEach(student -> System.out.println(student));
 
         System.out.println("\n2. Students Who Scored More Than 75%:");
         Predicate<Student> isAbove75 = student -> student.getPercentage() > 75.0;
         List<Student> topPerformers = students.stream()
                 .filter(isAbove75)
                 .toList();
-        topPerformers.forEach(System.out::println);
+        topPerformers.forEach(student -> System.out.println(student));
 
         System.out.println("\n3. Average Total Marks of All Students:");
         double averageMarks = students.stream()
-                .mapToDouble(Student::getTotalMarks)
+                .mapToDouble(student -> student.getTotalMarks())
                 .average()
                 .orElse(0.0);
         System.out.printf("Average Marks: %.2f%n", averageMarks);
 
         System.out.println("\n4. Student With Highest Total Marks:");
         Optional<Student> topper = students.stream()
-                .max(Comparator.comparingInt(Student::getTotalMarks));
+                .max(Comparator.comparingInt(student -> student.getTotalMarks()));
         topper.ifPresent(student -> System.out.println("Topper: " + student));
 
         System.out.println("\n5. Students Grouped By Department:");
         Map<String, List<Student>> deptGroups = students.stream()
-                .collect(Collectors.groupingBy(Student::getDepartment));
+                .collect(Collectors.groupingBy(student -> student.getDepartment()));
         deptGroups.forEach((dept, list) -> {
             System.out.println("Department: " + dept);
             list.forEach(s -> System.out.println("  - " + s.getStudentName() + " (" + s.getTotalMarks() + ")"));
@@ -113,9 +113,9 @@ public class Main {
 
         System.out.println("\n6. Students Sorted By Total Marks (Highest to Lowest):");
         List<Student> sortedStudents = students.stream()
-                .sorted(Comparator.comparingInt(Student::getTotalMarks).reversed())
+                .sorted(Comparator.comparingInt((Student student) -> student.getTotalMarks()).reversed())
                 .toList();
-        sortedStudents.forEach(System.out::println);
+        sortedStudents.forEach(student -> System.out.println(student));
 
         System.out.println("\n7. Search For an Unavailable Student Record (ID 999):");
         Optional<Student> missingStudent = students.stream()
@@ -131,7 +131,7 @@ public class Main {
         CompletableFuture<Void> reportTask = CompletableFuture.runAsync(() -> {
             deptGroups.forEach((dept, list) -> {
                 double deptAvg = list.stream()
-                        .mapToDouble(Student::getPercentage)
+                        .mapToDouble(student -> student.getPercentage())
                         .average()
                         .orElse(0.0);
                 System.out.printf("Dept: %s | Total Students: %d | Average Percentage: %.2f%%%n",
