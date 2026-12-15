@@ -1,0 +1,86 @@
+====================================================================
+DAY 20 ASSIGNMENT: E-COMMERCE REPORTING QUERY OUTPUTS
+====================================================================
+
+### Q1: Customers with No Orders (LEFT JOIN + IS NULL)
+------------------------------------------------------
+ customer_id first_name last_name               email
+           5       Evan    Wright  evan.w@example.com
+           6      Fiona Gallagher fiona.g@example.com
+
+### Q2: Total Revenue per Category (INNER JOIN + GROUP BY)
+----------------------------------------------------------
+ category_name  total_revenue
+   Electronics         529.48
+Home & Kitchen         529.00
+       Apparel         245.00
+         Books          45.00
+
+### Q3: High-Value Categories (HAVING AVG > 100)
+------------------------------------------------
+ category_name  avg_item_order_value
+Home & Kitchen                292.67
+   Electronics                176.49
+       Apparel                122.50
+
+### Q4: Employee-Manager Reporting Pairs (SELF JOIN)
+----------------------------------------------------
+ employee_id employee_name        employee_role           manager_name
+           5   Rachel Zane Supply Chain Analyst               Jane Roe
+           4     Mike Ross    Account Executive               John Doe
+           1  Sarah Connor                  CEO No Manager (Top Level)
+           3      Jane Roe     VP of Operations           Sarah Connor
+           2      John Doe          VP of Sales           Sarah Connor
+
+### Q5: Unified Directory of Products and Suppliers (UNION)
+-----------------------------------------------------------
+ entity_id                         entity_name entity_type
+       102              4K Mechanical Keyboard     Product
+       106                Classic Denim Jacket     Product
+       107       Data Engineering Fundamentals     Product
+       103             Espresso Coffee Machine     Product
+       105                 Merino Wool Sweater     Product
+       108        Smart Fitness Watch (Unsold)     Product
+       104        Stainless Steel Cookware Set     Product
+       101 Wireless Noise-Canceling Headphones     Product
+         4                   GlobalBooks Dist.    Supplier
+         2                     HomeComfort Co.    Supplier
+         1                       TechNova Inc.    Supplier
+         5                  UnusedSupply Corp.    Supplier
+         3                   UrbanThreads Ltd.    Supplier
+
+### Q6: Top 5 Best-Selling Products by Quantity (GROUP BY + LIMIT)
+------------------------------------------------------------------
+ product_id                        product_name  total_units_sold
+        101 Wireless Noise-Canceling Headphones                 2
+        103             Espresso Coffee Machine                 2
+        105                 Merino Wool Sweater                 2
+        102              4K Mechanical Keyboard                 1
+        104        Stainless Steel Cookware Set                 1
+
+### Q7: Monthly Order Count and Revenue Trend (2026)
+----------------------------------------------------
+order_month  total_orders  monthly_revenue
+    2026-01             2           509.49
+    2026-02             2           548.99
+    2026-03             2           290.00
+
+### Q8: Repeat Customers (HAVING COUNT >= 3)
+--------------------------------------------
+ customer_id first_name last_name  order_count  lifetime_spend
+           1      Alice   Johnson            3          848.49
+
+### Q9: Unsold Inventory (LEFT JOIN + IS NULL)
+----------------------------------------------
+ product_id                 product_name  stock_quantity supplier_name
+        108 Smart Fitness Watch (Unsold)              25 TechNova Inc.
+
+### Q10: Supplier Revenue Contribution (MULTI-TABLE JOIN + GROUP BY)
+--------------------------------------------------------------------
+ supplier_id      supplier_name country  total_supplier_revenue
+           2    HomeComfort Co. Germany                  878.00
+           1      TechNova Inc.     USA                  529.48
+           3  UrbanThreads Ltd.      UK                  245.00
+           4  GlobalBooks Dist.  Canada                   45.00
+           5 UnusedSupply Corp.   India                    0.00
+
