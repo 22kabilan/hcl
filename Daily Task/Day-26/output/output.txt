@@ -1,0 +1,54 @@
+properties
+app.name=Student Management
+app.environment=Production
+app.max-students=10000
+
+REST API
+
+Endpoint:
+
+GET http://localhost:8080/config
+
+Development Output
+
+json
+{
+  "name": "Student Management",
+  "environment": "Development",
+  "maxStudents": 100
+}
+
+ Production Output
+
+json
+{
+  "name": "Student Management",
+  "environment": "Production",
+  "maxStudents": 10000
+}
+ Actuator Health Check
+
+Endpoint:
+
+`GET http://localhost:8080/actuator/health`
+
+Output:
+
+json
+{
+  "status": "UP"
+}
+
+
+How to Run the Application
+
+Development Profile
+
+bash
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+
+
+Production Profile
+
+bash
+mvn spring-boot:run -Dspring-boot.run.profiles=prod

@@ -1,0 +1,117 @@
+LAUNDRY SERVICE MANAGEMENT - EXPECTED QUERY OUTPUTS
+Sample data date range: 2026-12-01 to 2026-12-08
+Four tables: customers, services, orders, payments
+
+Q1. All customers
++-------------+---------------+-------------+-----------+
+| customer_id | customer_name | phone       | address   |
++-------------+---------------+-------------+-----------+
+| 1           | Arun          | 9876543210  | Chennai   |
+| 2           | Bala          | 9876543211  | Coimbatore|
+| 3           | Charan        | 9876543212  | Erode     |
+| 4           | Deepa         | 9876543213  | Salem     |
+| 5           | Priya         | 9876543214  | Tiruppur  |
+| 6           | Karthik       | 9876543215  | Chennai   |
++-------------+---------------+-------------+-----------+
+Expected rows: 6
+
+Q2. Orders currently processing
++----------+-------------+-----------+------------+----------+------------+
+| order_id | customer_id | service_id| order_date | quantity | status     |
++----------+-------------+-----------+------------+----------+------------+
+| 2        | 2           | 2         | 2026-12-02 | 3        | PROCESSING |
+| 6        | 5           | 2         | 2026-12-06 | 6        | PROCESSING |
++----------+-------------+-----------+------------+----------+------------+
+Expected rows: 2
+
+Q3. Five most recent orders (descending date)
++----------+-------------+-----------+------------+----------+-----------+
+| order_id | customer_id | service_id| order_date | quantity | status    |
++----------+-------------+-----------+------------+----------+-----------+
+| 8        | 3           | 4         | 2026-12-08 | 2        | COMPLETED |
+| 7        | 2           | 3         | 2026-12-07 | 1        | COMPLETED |
+| 6        | 5           | 2         | 2026-12-06 | 6        | PROCESSING |
+| 5        | 4           | 4         | 2026-12-05 | 3        | COMPLETED |
+| 4        | 3           | 1         | 2026-12-04 | 4        | RECEIVED  |
++----------+-------------+-----------+------------+----------+-----------+
+Expected rows: 5
+
+Q4. Total number of orders
++--------------+
+| total_orders |
++--------------+
+| 8            |
++--------------+
+
+Q5. Total value of all orders
+Calculation:
+Order 1: 5 * 20 = 100
+Order 2: 3 * 10 = 30
+Order 3: 2 * 100 = 200
+Order 4: 4 * 20 = 80
+Order 5: 3 * 30 = 90
+Order 6: 6 * 10 = 60
+Order 7: 1 * 100 = 100
+Order 8: 2 * 30 = 60
++------------------+
+| total_order_value|
++------------------+
+| 720.00           |
++------------------+
+
+Q6. Number of orders per customer (including customers with zero orders)
++---------------+--------------+
+| customer_name | total_orders |
++---------------+--------------+
+| Arun          | 2            |
+| Bala          | 2            |
+| Charan        | 2            |
+| Deepa         | 1            |
+| Priya         | 1            |
+| Karthik       | 0            |
++---------------+--------------+
+Expected rows: 6
+
+Q7. Customers with more than one order
++---------------+--------------+
+| customer_name | total_orders |
++---------------+--------------+
+| Arun          | 2            |
+| Bala          | 2            |
+| Charan        | 2            |
++---------------+--------------+
+Expected rows: 3
+
+Q8. Customer names with order and service details
++---------------+----------+----------------------+----------+-----------+
+| customer_name | order_id | service_name         | quantity | status    |
++---------------+----------+----------------------+----------+-----------+
+| Arun          | 1        | Washing              | 5        | COMPLETED |
+| Bala          | 2        | Ironing              | 3        | PROCESSING|
+| Arun          | 3        | Dry Cleaning         | 2        | COMPLETED |
+| Charan        | 4        | Washing              | 4        | RECEIVED  |
+| Deepa         | 5        | Washing and Ironing  | 3        | COMPLETED |
+| Priya         | 6        | Ironing              | 6        | PROCESSING|
+| Bala          | 7        | Dry Cleaning         | 1        | COMPLETED |
+| Charan        | 8        | Washing and Ironing  | 2        | COMPLETED |
++---------------+----------+----------------------+----------+-----------+
+Expected rows: 8
+
+Q9. Customers who have never placed an order
++---------------+
+| customer_name |
++---------------+
+| Karthik       |
++---------------+
+Expected rows: 1
+
+Q10. Services priced above average
+Average service price = (20 + 10 + 100 + 30) / 4 = 40.00
++--------------+--------+
+| service_name | price  |
++--------------+--------+
+| Dry Cleaning | 100.00 |
++--------------+--------+
+Expected rows: 1
+
+Note: MySQL Workbench may display columns in a slightly different visual format.

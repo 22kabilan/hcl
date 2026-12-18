@@ -1,0 +1,69 @@
+====================================================================
+DAY 21 ASSIGNMENT: CONSTRAINTS, INDEXES, VIEWS & CASCADING DELETES
+====================================================================
+
+### PART 1: CONSTRAINT REJECTION TESTS
+------------------------------------
+PASS: NOT NULL (customers.email)
+  SQL:   INSERT INTO customers VALUES (7, 'Test', 'User', NULL, '2026-04-01');
+  ERROR: NOT NULL constraint failed: customers.email
+
+PASS: UNIQUE (customers.email)
+  SQL:   INSERT INTO customers VALUES (7, 'Dup', 'User', 'alice.j@example.com', '2026-04-01');
+  ERROR: UNIQUE constraint failed: customers.email
+
+PASS: CHECK (products.unit_price > 0)
+  SQL:   INSERT INTO products VALUES (109, 'Free Item', 1, 1, -10.00, 5);
+  ERROR: CHECK constraint failed: unit_price > 0
+
+PASS: CHECK (products.stock_quantity >= 0)
+  SQL:   INSERT INTO products VALUES (109, 'Bad Stock', 1, 1, 10.00, -5);
+  ERROR: CHECK constraint failed: stock_quantity >= 0
+
+PASS: CHECK (orders.status IN (...))
+  SQL:   INSERT INTO orders VALUES (1008, 1, '2026-04-01', 'LostInTransit', 50.00);
+  ERROR: CHECK constraint failed: status IN ('Pending', 'Completed', 'Shipped', 'Cancelled')
+
+PASS: CHECK (order_items.quantity > 0)
+  SQL:   INSERT INTO order_items VALUES (10, 1001, 101, 0, 199.99);
+  ERROR: CHECK constraint failed: quantity > 0
+
+PASS: FOREIGN KEY (orders.customer_id)
+  SQL:   INSERT INTO orders VALUES (1008, 999, '2026-04-01', 'Pending', 50.00);
+  ERROR: FOREIGN KEY constraint failed
+
+### PART 2: EXPLAIN QUERY PLAN BEFORE/AFTER COMPOSITE INDEX
+-----------------------------------------------------------
+Target Query:
+SELECT order_id, customer_id, order_date, total_amount
+FROM orders
+WHERE status = 'Completed' AND order_date >= '2026-02-01'
+ORDER BY order_date DESC;
+
+-- BEFORE INDEX --
+(3, 0, 0, 'SCAN orders')
+(17, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+
+-- INDEX CREATED --
+CREATE INDEX idx_orders_status_date ON orders (status, order_date);
+
+-- AFTER INDEX --
+(4, 0, 0, 'SEARCH orders USING INDEX idx_orders_status_date (status=? AND order_date>?)')
+
+### PART 3: REPORTING VIEW (vw_category_sales_summary)
+------------------------------------------------------
+ category_name  total_completed_orders  total_units_sold  total_revenue
+   Electronics                       2                 3         529.48
+Home & Kitchen                       2                 2         529.00
+       Apparel                       2                 3         245.00
+         Books                       1                 1          45.00
+
+### PART 4: CASCADING DELETE TEST (ON DELETE CASCADE)
+-----------------------------------------------------
+Before deleting Customer 1 (Alice Johnson):
+  Orders for customer 1: 3
+  Order items for orders (1001, 1002, 1003): 4
+
+After executing: DELETE FROM customers WHERE customer_id = 1;
+  Orders for customer 1: 0
+  Order items for orders (1001, 1002, 1003): 0
