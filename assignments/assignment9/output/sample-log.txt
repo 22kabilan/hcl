@@ -1,0 +1,11 @@
+2026-12-30T06:18:28.911Z INFO  [cid=none] LoggingDemo - Logging demo started
+2026-12-30T06:18:28.949Z INFO  [cid=req-success-001] OrderProcessor - Order created orderId=abc717ef quantity=2
+2026-12-30T06:18:28.956Z WARN  [cid=req-invalid-002] OrderProcessor - Order validation failed reason=invalid_quantity
+2026-12-30T06:18:28.960Z ERROR [cid=req-outage-003] OrderProcessor - Order failed: payment service unavailable orderId=36f7f6a8
+java.lang.IllegalStateException: Payment provider timed out
+	at com.example.orders.SimulatedPaymentGateway.charge(SimulatedPaymentGateway.java:8)
+	at com.example.orders.OrderProcessor.process(OrderProcessor.java:25)
+	at com.example.orders.LoggingDemo.lambda$main$2(LoggingDemo.java:17)
+	at com.example.orders.LoggingDemo.run(LoggingDemo.java:26)
+	at com.example.orders.LoggingDemo.main(LoggingDemo.java:17)
+2026-12-30T06:18:28.961Z WARN  [cid=req-masking-004] LoggingDemo - Masking check email=a***@example.com password=[REDACTED] token=[REDACTED] Authorization: [REDACTED]

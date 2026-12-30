@@ -1,0 +1,7 @@
+PASS registration saves and notifies
+PASS invalid email rejected
+PASS duplicate rejected
+PASS no mail on rejection
+PASS 10 percent discount
+PASS flat discount never negative
+PASS unknown channel rejected

@@ -1,0 +1,7 @@
+PASS valid order returns 201
+PASS bad quantity returns 400
+PASS missing quantity returns 400
+PASS gateway failure returns 503
+PASS safe correlation ID is kept
+PASS unsafe correlation ID is replaced
+PASS toString hides email and token
